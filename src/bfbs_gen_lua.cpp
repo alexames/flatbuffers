@@ -736,9 +736,9 @@ class LuaBfbsGenerator : public BaseBfbsGenerator {
     }
 
     // TODO(derekbailey): figure out a save file without depending on util.h
-    EnsureDirExists(path);
-    const std::string file_name =
-        options_.output_path + path + "/" + namer_.File(name);
+    const std::string output_dir = options_.output_path + path;
+    EnsureDirExists(output_dir);
+    const std::string file_name = output_dir + "/" + namer_.File(name);
     options_.file_saver->SaveFile(file_name.c_str(), code, false);
   }
 
